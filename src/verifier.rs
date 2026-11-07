@@ -157,7 +157,8 @@ impl PackageVerifier {
     }
 
     /// Spawns ffplay to interactively preview and listen to the verified package.
-    pub fn play_package(zip_path: &Path) -> Result<tempfile::TempDir> {
+    /// Blocks until ffplay is closed so the temporary decrypted environment stays alive during playback.
+    pub fn play_package(zip_path: &Path) -> Result<()> {
         let temp_dir = TempDir::new().context("Failed to create temporary preview directory")?;
         let extract_path = temp_dir.path();
 
@@ -186,14 +187,14 @@ impl PackageVerifier {
         let ffplay = which::which("ffplay").context("ffplay not found on system PATH")?;
         let playlist_extract = extract_path.join("playlist.m3u8");
 
-        Command::new(ffplay)
+        let _status = Command::new(ffplay)
             .arg("-allowed_extensions")
             .arg("ALL")
             .arg("-autoexit")
             .arg(&playlist_extract)
-            .spawn()
+            .status()
             .context("Failed to launch ffplay")?;
 
-        Ok(temp_dir)
+        Ok(())
     }
 }

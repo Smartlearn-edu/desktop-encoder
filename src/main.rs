@@ -143,7 +143,7 @@ fn run_cli_verify(zip_path: &Path) -> anyhow::Result<()> {
 
 fn run_cli_play(zip_path: &Path) -> anyhow::Result<()> {
     println!("Starting interactive preview for: {}", zip_path.display());
-    let _temp_guard = PackageVerifier::play_package(zip_path)?;
+    PackageVerifier::play_package(zip_path)?;
     println!("Playback ended.");
     Ok(())
 }
