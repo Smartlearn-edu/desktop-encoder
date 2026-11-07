@@ -1,0 +1,32 @@
+[package]
+name = "securevideo-encoder"
+version = "0.1.0"
+edition = "2021"
+authors = ["Mohammad Nabil <mohammad@smartlearn.education>"]
+description = "Desktop video transcode and AES-128 HLS packaging companion for Moodle Secure Video"
+
+[dependencies]
+slint = "1.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand = "0.8"
+hex = "0.4"
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+tempfile = "3.10"
+which = "6.0"
+regex = "1.10"
+anyhow = "1.0"
+thiserror = "1.0"
+rfd = "0.15"
+walkdir = "2.5"
+
+[build-dependencies]
+slint-build = "1.8"
+
+[[bin]]
+name = "securevideo-encoder"
+path = "src/main.rs"
+
+[lib]
+name = "securevideo_encoder"
+path = "src/lib.rs"
