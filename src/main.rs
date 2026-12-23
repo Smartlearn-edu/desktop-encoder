@@ -1,3 +1,5 @@
+#![windows_subsystem = "windows"]
+
 use securevideo_encoder::config::{BitrateProfile, CompressionProfile, EncodingConfig, HardwareAccel};
 use securevideo_encoder::ffmpeg::FfmpegRunner;
 use securevideo_encoder::process_video_to_package;
